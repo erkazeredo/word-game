@@ -10,11 +10,13 @@ import { Button } from "./components/Button"
 import { Letter } from "./components/Letter"
 import { Header } from "./components/Header"
 import { LettersUsed } from "./components/LettersUsed"
+import type { LettersUsedProps } from "./components/LettersUsed"
 
 
 export default function App (){
   const [letter, setLetter] = useState("")
   const [attempts, setAttempts] = useState(0)
+  const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([])
   const [challenge, setChallenge] = useState<Challenge | null>(null)
 
   function handleRestartGame() {
@@ -60,7 +62,7 @@ export default function App (){
       <Button title="Confirmar" />
       </div>
 
-      <LettersUsed />
+      <LettersUsed data={lettersUsed}/>
     </main>
   </div>
   ) 

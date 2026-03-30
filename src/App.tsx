@@ -12,6 +12,7 @@ import { Header } from "./components/Header"
 import { LettersUsed } from "./components/LettersUsed"
 import type { LettersUsedProps } from "./components/LettersUsed"
 
+const ATTEMPTS_MARGIN = 5
 
 export default function App (){
   const [score, setScore] = useState(0)
@@ -19,10 +20,13 @@ export default function App (){
   const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([])
   const [challenge, setChallenge] = useState<Challenge | null>(null)
 
-  const ATTEMPTS_MARGIN = 5
 
   function handleRestartGame() {
-    alert("Reiniciar o jogo!")
+    const isConfirmed = window.confirm("Você tem certeza que deseja reiniciar?")
+
+    if(isConfirmed) {
+      startGame()
+    }
   }
 
   function startGame() {
